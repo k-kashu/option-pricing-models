@@ -1,0 +1,16 @@
+# --- How to build the package (fixed boilerplate) ---
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# --- Information about the project ---
+[project]
+name = "option-pricing-models"
+version = "0.1.0"
+description = "Option pricing models in Python: Black-Scholes, binomial tree, Monte Carlo, and implied volatility"
+requires-python = ">= 3.10"
+dependencies = ["numpy", "scipy"]
+
+# --- Where the package lives ---
+[tool.setuptools.packages.find]
+where = ["src"]
