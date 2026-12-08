@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.stats import norm
 
-def bs_price(S, K, T, r, sigma, option_type = 'call'):
+def bs_price(S, K, T, r, sigma, option_type='call'):
     """Compute the Black-Scholes price of a European option (no dividends).
 
     Args:
@@ -40,9 +40,9 @@ if __name__ == "__main__":
     T = 1
     r = 0.05
     sigma = 0.2
-    c = bs_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, option_type = 'call')
-    c_2 = bs_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.3, option_type = 'call')
-    p = bs_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, option_type = 'put')
+    c = bs_price(S=100, K=100, T=1, r=0.05, sigma=0.2, option_type='call')
+    c_2 = bs_price(S=100, K=100, T=1, r=0.05, sigma=0.3, option_type='call')
+    p = bs_price(S=100, K=100, T=1, r=0.05, sigma=0.2, option_type='put')
 
     print("the price of call:", c)
     assert abs(c - 10.4506) < 1e-4, f"call price should be 10.4506, got {c}"
@@ -55,27 +55,27 @@ if __name__ == "__main__":
 
 
     try:
-        bs_price(S = -100, K = 100, T = 1, r = 0.05, sigma = 0.2, option_type = 'call')
+        bs_price(S=-100, K=100, T=1, r=0.05, sigma=0.2, option_type='call')
         assert False, "S = -100 should raise ValueError"
     except ValueError as e:
         print("got ValueError:",e)
     try:
-        bs_price(S = 100, K = -100, T = 1, r = 0.05, sigma = 0.2, option_type = 'call')
+        bs_price(S=100, K=-100, T=1, r=0.05, sigma=0.2, option_type='call')
         assert False, "K = -100 should raise ValueError"
     except ValueError as e:
         print("got ValueError:",e)
     try:
-        bs_price(S = 100, K = 100, T = 0, r = 0.05, sigma = 0.2, option_type = 'call')
+        bs_price(S=100, K=100, T=0, r=0.05, sigma=0.2, option_type='call')
         assert False, "T = 0 should raise ValueError"
     except ValueError as e:
         print("got ValueError:",e)
     try:
-        bs_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0, option_type = 'call')
+        bs_price(S=100, K=100, T=1, r=0.05, sigma=0, option_type='call')
         assert False, "sigma = 0 should raise ValueError"
     except ValueError as e:
         print("got ValueError:",e)
     try:
-        bs_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, option_type = 'cal')
+        bs_price(S=100, K=100, T=1, r=0.05, sigma=0.2, option_type='cal')
         assert False, "invalid option_type should raise ValueError"
     except ValueError as e:
         print("got ValueError:",e)

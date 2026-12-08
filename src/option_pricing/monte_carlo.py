@@ -1,6 +1,6 @@
 import numpy as np
 
-def monte_carlo_price(S, K, T, r, sigma, n_paths, option_type = "call", seed = None, antithetic = False):
+def monte_carlo_price(S, K, T, r, sigma, n_paths, option_type="call", seed=None, antithetic=False):
     """Compute the Monte Carlo price of a European option (no dividends).
 
     Args:
@@ -79,26 +79,26 @@ if __name__ == "__main__":
 
     # 1. Price vs Black-Scholes: the BS price should lie within 2 standard errors
     #    of the Monte Carlo estimate (call and put)
-    call_price, call_se = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 100000, option_type = "call", seed = 42, antithetic = False)
+    call_price, call_se = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=100000, option_type="call", seed=42, antithetic=False)
     print(call_price, call_se)
     assert abs(call_price - 10.4506) <= 2 * call_se, f"call_price should be within 2 standard errors of the BS price 10.4506, got {call_price} (2 * std_error = {2 * call_se})"
 
-    put_price, put_se = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 100000, option_type = "put", seed = 42, antithetic = False)
+    put_price, put_se = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=100000, option_type="put", seed=42, antithetic=False)
     print(put_price, put_se)
     assert abs(put_price - 5.5735) <= 2 * put_se, f"put_price should be within 2 standard errors of the BS price 5.5735, got {put_price} (2 * std_error = {2 * put_se})"
 
     # 2. Standard error scaling: 100 times more paths should shrink
     #    the standard error to about 1/10
-    _, call_1000_se = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = 42, antithetic = False)
+    _, call_1000_se = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=42, antithetic=False)
     se_ratio = call_se / call_1000_se
     print(se_ratio)
     assert 0.088 <= se_ratio <= 0.112, f"se_ratio should be between 0.088 and 0.112 when n_paths is 100 times larger, got {se_ratio} (std_error: {call_1000_se} for 1000 paths, {call_se} for 100000 paths)"
 
     # 3. Seed: the same seed should give the same result,
     #    and a different seed should give a different result.
-    price_seed_42_a, _ = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = 42, antithetic = False)
-    price_seed_42_b, _ = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = 42, antithetic = False)
-    price_seed_7, _ = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = 7, antithetic = False)
+    price_seed_42_a, _ = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=42, antithetic=False)
+    price_seed_42_b, _ = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=42, antithetic=False)
+    price_seed_7, _ = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=7, antithetic=False)
     assert price_seed_42_a == price_seed_42_b, f"price_seed_42_a should equal price_seed_42_b for the same seed, got {price_seed_42_a} vs {price_seed_42_b}"
     assert price_seed_42_a != price_seed_7, f"price_seed_42_a should differ from price_seed_7, got {price_seed_42_a} vs {price_seed_7}"
 
@@ -111,11 +111,11 @@ if __name__ == "__main__":
     # 5. Antithetic variates: with the same n_paths, the BS price should lie
     #    within 2 standard errors, and the standard error should be clearly
     #    smaller than without antithetic (expected ratio: sqrt(1 + rho), about 0.71)
-    call_anti_price, call_anti_se = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 100000, option_type = "call", seed = 42, antithetic = True)
+    call_anti_price, call_anti_se = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=100000, option_type="call", seed=42, antithetic=True)
     print(call_anti_price, call_anti_se)
     assert abs(call_anti_price - 10.4506) <= 2 * call_anti_se, f"call_anti_price should be within 2 standard errors of the BS price 10.4506 when antithetic is True, got {call_anti_price} (2 * std_error = {2 * call_anti_se})"
 
-    put_anti_price, put_anti_se = monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 100000, option_type = "put", seed = 42, antithetic = True)
+    put_anti_price, put_anti_se = monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=100000, option_type="put", seed=42, antithetic=True)
     print(put_anti_price, put_anti_se)
     assert abs(put_anti_price - 5.5735) <= 2 * put_anti_se, f"put_anti_price should be within 2 standard errors of the BS price 5.5735 when antithetic is True, got {put_anti_price} (2 * std_error = {2 * put_anti_se})"
 
@@ -125,61 +125,61 @@ if __name__ == "__main__":
 
     # 6. Input validation: invalid inputs should raise ValueError
     try:
-        monte_carlo_price(S = -1, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=-1, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=None, antithetic=False)
         assert False, "S = -1 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = -1, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=100, K=-1, T=1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=None, antithetic=False)
         assert False, "K = -1 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = -1, r = 0.05, sigma = 0.2, n_paths = 1000, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=100, K=100, T=-1, r=0.05, sigma=0.2, n_paths=1000, option_type="call", seed=None, antithetic=False)
         assert False, "T = -1 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = -1, n_paths = 1000, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=-1, n_paths=1000, option_type="call", seed=None, antithetic=False)
         assert False, "sigma = -1 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1, option_type="call", seed=None, antithetic=False)
         assert False, "n_paths = 1 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 1000.0, option_type = "call", seed = None, antithetic = False)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=1000.0, option_type="call", seed=None, antithetic=False)
         assert False, "n_paths = 1000.0 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 2, option_type = "call", seed = None, antithetic = True)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=2, option_type="call", seed=None, antithetic=True)
         assert False, "n_paths = 2 should raise ValueError when antithetic is True"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 5, option_type = "call", seed = None, antithetic = True)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=5, option_type="call", seed=None, antithetic=True)
         assert False, "n_paths = 5 should raise ValueError when antithetic is True"
     except ValueError as e:
         print("got ValueError", e)
 
     try:
-        monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 100, option_type = "cal", seed = None)
+        monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=100, option_type="cal", seed=None)
         assert False, "option_type = 'cal' should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
 
     # 7. Boundary inputs: the smallest valid n_paths should not raise ValueError
     #    (2 without antithetic, 4 with antithetic)
-    monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 2, option_type = "call", seed = None)
-    monte_carlo_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_paths = 4, option_type = "call", seed = None, antithetic = True)
+    monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=2, option_type="call", seed=None)
+    monte_carlo_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_paths=4, option_type="call", seed=None, antithetic=True)
     print("all tests passed")

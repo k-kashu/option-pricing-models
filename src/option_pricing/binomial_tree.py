@@ -1,6 +1,6 @@
 import numpy as np
 
-def crr_binomial_price(S, K, T, r, sigma, n_steps, option_type = "call", american = False):
+def crr_binomial_price(S, K, T, r, sigma, n_steps, option_type="call", american=False):
     """Compute the binomial tree price of a European or American option (no dividends).
 
     Args:
@@ -62,24 +62,24 @@ def crr_binomial_price(S, K, T, r, sigma, n_steps, option_type = "call", america
 
 if __name__ == "__main__":
 
-    call_1 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1)
+    call_1 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1)
     print("call_1:",call_1)
     assert abs(call_1 - 12.1623) < 1e-4, f"call_1 should be 12.1623, got {call_1}"
-    put_1 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1, option_type = "put")
+    put_1 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1, option_type="put")
     print("put_1:",put_1)
     assert abs(put_1 - 7.2852) < 1e-4, f"put_1 should be 7.2852, got {put_1}"
-    call_2 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 2)
+    call_2 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=2)
     print("call_2:",call_2)
     assert abs(call_2 - 9.5405) < 1e-4, f"call_2 should be 9.5405, got {call_2}"
-    put_2 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 2, option_type = "put")
+    put_2 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=2, option_type="put")
     print("put_2:",put_2)
     assert abs(put_2 - 4.6634) < 1e-4, f"put_2 should be 4.6634, got {put_2}"
 
     # n=1000: compare with the convergence table (tolerance 1e-4)
-    call_1000 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1000)
+    call_1000 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1000)
     print("call_1000:",call_1000)
     assert abs(call_1000 - 10.4486) < 1e-4, f"call_1000 should be 10.4486, got {call_1000}"
-    put_1000 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1000, option_type = "put")
+    put_1000 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1000, option_type="put")
     print("put_1000:",put_1000)
     assert abs(put_1000 - 5.5715) < 1e-4, f"put_1000 should be 5.5715, got {put_1000}"
 
@@ -88,38 +88,38 @@ if __name__ == "__main__":
     assert abs(put_1000 - 5.5735) < 1e-2, f"put_1000 should be within 0.01 of the BS price 5.5735, got {put_1000}"
 
     # American options (no dividends)
-    am_put_1 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1, option_type = "put", american = True)
+    am_put_1 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1, option_type="put", american=True)
     print("am_put_1:", am_put_1)
     assert abs(am_put_1 - 7.2852) < 1e-4, f"am_put_1 should be 7.2852, got {am_put_1}"
-    am_put_2 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 2, option_type = "put", american = True)
+    am_put_2 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=2, option_type="put", american=True)
     print("am_put_2:", am_put_2)
     assert abs(am_put_2 - 5.7377) < 1e-4, f"am_put_2 should be 5.7377, got {am_put_2}"
 
-    am_call_1000 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1000, american = True)
+    am_call_1000 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1000, american=True)
     print("am_call_1000:", am_call_1000)
     assert abs(am_call_1000 - call_1000) < 1e-10, f"am_call_1000 should equal the European call (no dividends), got {am_call_1000} vs {call_1000}"
-    am_put_1000 = crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1000, option_type = "put", american = True)
+    am_put_1000 = crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1000, option_type="put", american=True)
     print("am_put_1000:", am_put_1000)
     assert abs(am_put_1000 - 6.0896) < 1e-4, f"am_put_1000 should be 6.0896, got {am_put_1000}"
     assert am_put_1000 >= put_1000, f"am_put_1000 ({am_put_1000}) should be >= put_1000 ({put_1000})"
 
     try:
-        crr_binomial_price(S = float('nan'), K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1)
+        crr_binomial_price(S=float('nan'), K=100, T=1, r=0.05, sigma=0.2, n_steps=1)
         assert False, "S = float('nan') should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
     try:
-        crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 0)
+        crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=0)
         assert False, "n_steps = 0 should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
     try:
-        crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.2, n_steps = 1, option_type = "cal")
+        crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.2, n_steps=1, option_type="cal")
         assert False, "option_type = 'cal' should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
     try:
-        crr_binomial_price(S = 100, K = 100, T = 1, r = 0.05, sigma = 0.01, n_steps = 1)
+        crr_binomial_price(S=100, K=100, T=1, r=0.05, sigma=0.01, n_steps=1)
         assert False, "p out of range (sigma = 0.01, r = 0.05, n_steps = 1) should raise ValueError"
     except ValueError as e:
         print("got ValueError", e)
